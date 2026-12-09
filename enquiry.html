@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enquire Now | INDICEDU × Brookstone Institute of Global Studies, Dubai</title>
+  <link rel="icon" type="image/png" href="assets/images/indicedu-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="enquiry-body">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/indicedu-logo-ui.png" srcset="assets/images/indicedu-logo-ui.png 1x, assets/images/indicedu-logo.png 2x" alt="INDICEDU Crest Logo" class="brand-logo" />
+        <div class="brand-wordmark">
+          <span>INDICEDU</span>
+          <span>Brookstone</span>
+          <span>Dubai</span>
+        </div>
+      </a>
+      <div class="nav-tab-wrap">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="index.html#about">Why Dubai</a>
+          <a href="index.html#programmes">Programmes</a>
+          <a href="index.html#curriculum">Fees &amp; Certs</a>
+          <a href="enquiry.html" class="active">Apply Now</a>
+        </nav>
+        <a href="tel:+971524237143" class="phone-pill">
+          <i data-lucide="phone"></i>
+          <span>+971 52 423 7143</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container enquiry-layout">
+    <div>
+      <span class="tag" style="margin-bottom:14px;"><i data-lucide="sparkles"></i> 2027 Admissions • Dubai Production City</span>
+      <h1 style="font-size:40px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); line-height:1.1; margin-bottom:14px;">
+        Start Your <em class="accent" style="font-size:40px;line-height:1.1;">Dubai</em> Application &amp; Scholarship Assessment
+      </h1>
+      <p style="color:var(--muted); margin-bottom:24px;">
+        Submit your details below and our Brookstone Dubai admissions counsellors will review your profile, scholarship eligibility (up to 15%), and preferred 2027 intake within 24 hours.
+      </p>
+
+      <img src="assets/images/hd_p3_campus_0_1240x782.jpg" alt="Brookstone Institute of Global Studies Campus in Dubai Production City" style="width:100%; height:240px; object-fit:cover; border-radius:20px; border:1px solid var(--line); margin-bottom:20px;" />
+
+      <div class="feature-card" style="text-align:left; align-items:flex-start;">
+        <h3>4 Steps to Boarding</h3>
+        <p style="margin-bottom:10px;"><strong>1. Enquire &amp; Apply</strong> — Submit this form for Jan, Apr, Jul, or Sep 2027 intake.</p>
+        <p style="margin-bottom:10px;"><strong>2. Statement of Purpose</strong> — Share your academic goals (No IELTS required).</p>
+        <p style="margin-bottom:10px;"><strong>3. Personal Interview</strong> — Assess up to 15% merit scholarship (AED 72,420).</p>
+        <p><strong>4. Board for Dubai</strong> — Flight, Visa, Emirates ID &amp; 1-year stay handled.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2 style="font-size:26px; font-weight:800; color:var(--ink); margin-bottom:6px;">Admissions Enquiry Form</h2>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:22px;">Share your details and preferred 2027 intake to receive personalised counselling and scholarship guidance.</p>
+
+      <form id="enquiryForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="full_name">Full Name *</label>
+            <input id="full_name" name="full_name" required placeholder="e.g. Rohan Verma" />
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" required placeholder="rohan@example.com" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="phone">Phone / WhatsApp *</label>
+            <input id="phone" name="phone" required placeholder="+91 98XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="city">City / Country *</label>
+            <input id="city" name="city" required placeholder="e.g. Jaipur, India" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="intake">Preferred Intake</label>
+            <select id="intake" name="intake">
+              <option value="Jan 2027">Jan 2027</option>
+              <option value="Apr 2027">Apr 2027</option>
+              <option value="Jul 2027">Jul 2027</option>
+              <option value="Sep 2027">Sep 2027</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="specialisation">Preferred Specialisation Gate</label>
+            <select id="specialisation" name="specialisation">
+              <option value="Marketing Management">Gate A — Marketing Management</option>
+              <option value="Finance Management">Gate B — Finance Management</option>
+              <option value="International Business & Supply Chain">Gate C — International Business &amp; Supply Chain</option>
+              <option value="Business Analytics">Gate D — Business Analytics</option>
+              <option value="Undecided — Need Counselling">Undecided — Need Counselling</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="priority">Application Readiness</label>
+          <select id="priority" name="priority">
+            <option value="High">Ready for Jan / Apr 2027 Intake</option>
+            <option value="Medium" selected>Exploring Scholarships &amp; Details</option>
+            <option value="Low">Planning for Jul / Sep 2027</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Questions / Background Notes</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Tell us your degree background, scholarship questions, or preferred callback time..."></textarea>
+        </div>
+
+        <input type="hidden" name="source" value="Enquiry Page" />
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:14px;">Submit Enquiry →</button>
+        <div id="formStatus"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+    document.getElementById('enquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const box = document.getElementById('formStatus');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      btn.disabled = true;
+      btn.textContent = 'Submitting Enquiry...';
+      box.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const j = await res.json();
+        if (!res.ok || !j.ok) throw new Error(j.error || 'Failed to submit enquiry. Please try again.');
+        box.innerHTML = `
+          <div class="alert-ok">
+            <strong>Enquiry Submitted!</strong><br />
+            Reference ID: <code>${j.enquiry_id}</code><br />
+            <span style="display:inline-block; margin-top:6px;">Our Dubai admissions team will contact you within 24 hours, or call +971 52 423 7143.</span>
+          </div>`;
+        e.target.reset();
+      } catch (err) {
+        box.innerHTML = `<div class="alert-err"><strong>Error:</strong> ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Enquiry →';
+      }
+    });
+  </script>
+</body>
+</html>
