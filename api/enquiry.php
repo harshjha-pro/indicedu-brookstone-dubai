@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $SPREADSHEET_ID = '1PMsCPgg7ddb5Od8zzVsIEoje_6eicTNNLx2AcLHiyBc';
 $SA_FILE = __DIR__ . '/service-account.json';
-$APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4sv7aH2UFxqmh46mXL7Ihc6KUPyQQnBNzNK0v_TsufP6cZG1G-ta1BpePLLfYjbZm/exec';
+$APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxoUuXFj--fx0Leh863OPpypjCfOWOMk3OCmN5cwIgMxzC1WtPhGGrMeFlwV6wGiLKC/exec';
 
 $raw = file_get_contents('php://input');
 $payload = json_decode($raw ?: '{}', true);
