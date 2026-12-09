@@ -133,6 +133,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
     });
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4sv7aH2UFxqmh46mXL7Ihc6KUPyQQnBNzNK0v_TsufP6cZG1G-ta1BpePLLfYjbZm/exec';
+    const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+
     document.getElementById('enquiryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -143,12 +146,15 @@
       box.innerHTML = '';
 
       try {
-        const res = await fetch('/api/enquiry', {
+        const endpoint = isLocalHost ? '/api/enquiry' : APPS_SCRIPT_URL;
+        const res = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': isLocalHost ? 'application/json' : 'text/plain;charset=utf-8' },
           body: JSON.stringify(data)
         });
-        const j = await res.json();
+        const raw = await res.text();
+        let j;
+        try { j = JSON.parse(raw); } catch { throw new Error('Unable to reach admissions service. Please try again.'); }
         if (!res.ok || !j.ok) throw new Error(j.error || 'Failed to submit enquiry. Please try again.');
         box.innerHTML = `
           <div class="alert-ok">

@@ -676,6 +676,8 @@
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
       // Newsletter / Brochure request
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4sv7aH2UFxqmh46mXL7Ihc6KUPyQQnBNzNK0v_TsufP6cZG1G-ta1BpePLLfYjbZm/exec';
+      const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
       const nlForm = document.getElementById('newsletterForm');
       const nlMsg = document.getElementById('newsletterMsg');
       nlForm.addEventListener('submit', async (e) => {
@@ -683,9 +685,10 @@
         const email = nlForm.querySelector('input[name="email"]').value.trim();
         nlMsg.textContent = 'Submitting...';
         try {
-          const res = await fetch('/api/enquiry', {
+          const endpoint = isLocalHost ? '/api/enquiry' : APPS_SCRIPT_URL;
+          const res = await fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': isLocalHost ? 'application/json' : 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               full_name: 'Brochure Request',
               email,
@@ -695,7 +698,9 @@
               source: 'Footer Newsletter'
             })
           });
-          const j = await res.json();
+          const raw = await res.text();
+          let j;
+          try { j = JSON.parse(raw); } catch { throw new Error('Unable to reach submissions service. Please try again.'); }
           if (!res.ok || !j.ok) throw new Error(j.error || 'Could not subscribe');
           nlMsg.textContent = `Confirmed (${j.enquiry_id}). We will email your 2027 intake brochure shortly.`;
           nlForm.reset();
