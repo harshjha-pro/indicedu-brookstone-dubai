@@ -676,7 +676,6 @@
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
       // Newsletter / Brochure request
-      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4sv7aH2UFxqmh46mXL7Ihc6KUPyQQnBNzNK0v_TsufP6cZG1G-ta1BpePLLfYjbZm/exec';
       const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
       const nlForm = document.getElementById('newsletterForm');
       const nlMsg = document.getElementById('newsletterMsg');
@@ -685,10 +684,10 @@
         const email = nlForm.querySelector('input[name="email"]').value.trim();
         nlMsg.textContent = 'Submitting...';
         try {
-          const endpoint = isLocalHost ? '/api/enquiry' : APPS_SCRIPT_URL;
+          const endpoint = isLocalHost ? '/api/enquiry' : '/api/enquiry.php';
           const res = await fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': isLocalHost ? 'application/json' : 'text/plain;charset=utf-8' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               full_name: 'Brochure Request',
               email,

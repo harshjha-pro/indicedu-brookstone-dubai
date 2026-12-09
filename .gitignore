@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+api/service-account.json
+api/enquiries.csv

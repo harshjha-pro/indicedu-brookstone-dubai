@@ -1,0 +1,3 @@
+<FilesMatch "\.(json|csv)$">
+  Require all denied
+</FilesMatch>
