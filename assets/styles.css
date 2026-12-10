@@ -1,24 +1,24 @@
 :root {
-  /* Brookstone Official Brand Palette */
+  /* Exact https://www.brookstone.ae/ Color Palette */
   --bg: #FFFFFF;
   --ink: #0E1B30;
   --navy: #1D3A62;
   --navy-2: #2B5287;
-  --night: #0E1B30;
-  --accent: #FFFFFF;
-  --accent-hover: #E4E8EE;
-  --accent-ink: #0E1B30;
-  --accent-soft: #F5F7FA;
-  --accent-soft-ink: #1D3A62;
-  --muted: #6A768A;
+  --night: #0B1628;
+  --accent: #E3A13E;
+  --accent-hover: #ECB257;
+  --accent-ink: #2A1A03;
+  --accent-soft: #FDF1DF;
+  --accent-soft-ink: #7A4E0C;
+  --muted: #56637A;
   --soft: #8A94A6;
-  --line: #E5E7EB;
+  --line: #E4E8EE;
   --wash: #F5F7FA;
-  --surface-2: #E4E8EE;
+  --surface-2: #E9EFF8;
   --ok: #1E7A55;
   --on-dark-muted: #C9D3E3;
-  --on-dark-soft: #94A3B8;
-  --grid: rgba(14, 27, 48, 0.04);
+  --on-dark-soft: #8D9AB0;
+  --grid: rgba(14, 27, 48, 0.045);
 
   /* Official Schibsted Grotesk Font */
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -87,18 +87,18 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  min-height: 74px;
+  min-height: 84px;
 }
 .brand-link {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 24px 8px clamp(20px, 4.5vw, 96px);
+  padding: 10px 24px 10px clamp(20px, 3.5vw, 72px);
   background: transparent;
   flex-shrink: 0;
 }
 .brand-logo {
-  height: 46px;
+  height: 62px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -765,8 +765,8 @@ button { font-family: inherit; cursor: pointer; }
   flex-shrink: 0;
 }
 .author-name { font-size: 13.5px; font-weight: 600; display: block; }
-.stars { color: var(--navy); font-size: 12.5px; letter-spacing: 2px; line-height: 1; }
-.quote-card.is-featured .stars { color: #FFFFFF; }
+.stars { color: var(--accent); font-size: 12.5px; letter-spacing: 2px; line-height: 1; }
+.quote-card.is-featured .stars { color: var(--accent); }
 
 /* ========================
    8. CURRICULUM, FEES & BOARDING (NIGHT BAND)
@@ -908,7 +908,7 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 16px;
 }
 .footer-brand img {
-  height: 44px;
+  height: 68px;
   width: auto;
   object-fit: contain;
 }
@@ -1223,8 +1223,8 @@ button { font-family: inherit; cursor: pointer; }
 .cert-pill span {
   font-size: 11px;
   font-weight: 700;
-  color: #FFFFFF;
-  background: var(--navy);
+  color: var(--accent-ink);
+  background: var(--accent);
   padding: 3px 9px;
   border-radius: var(--r-pill);
   flex-shrink: 0;
@@ -1347,14 +1347,14 @@ button { font-family: inherit; cursor: pointer; }
   .curriculum-split { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1140px) {
   .nav-tab-wrap { display: none; }
   .mobile-menu-btn { display: inline-flex; }
 }
 
 @media (max-width: 767px) {
-  .header-inner { min-height: 64px; }
-  .brand-logo { height: 34px; }
+  .header-inner { min-height: 70px; }
+  .brand-logo { height: 46px; }
   .hero { padding: 36px 0 64px; }
   .about-band, .section-surface, .section-white, .news-band { padding: 64px 0; }
   .hero-visual { padding-left: 0; }
