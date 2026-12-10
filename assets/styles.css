@@ -87,18 +87,18 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 72px;
 }
 .brand-link {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 24px 10px clamp(20px, 3.5vw, 72px);
+  padding: 8px 24px 8px clamp(20px, 3.5vw, 72px);
   background: transparent;
   flex-shrink: 0;
 }
 .brand-logo {
-  height: 52px;
+  height: 44px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -856,39 +856,64 @@ button { font-family: inherit; cursor: pointer; }
 .faq-item.open .faq-a { display: block; }
 
 /* ========================
-   10. CTA BANNER
+   10. FINAL DARK CTA BANNER (Exact brookstone.ae #apply)
    ======================== */
 .cta-section {
-  padding-top: 24px;
+  position: relative;
+  background: var(--night);
+  color: #FFFFFF;
+  overflow: hidden;
+  padding: 104px 0;
+  margin-bottom: 0;
+}
+.cta-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.42;
+}
+.cta-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 22, 40, 0.92), rgba(11, 22, 40, 0.35));
+  pointer-events: none;
+}
+.cta-inner {
   position: relative;
   z-index: 2;
-  margin-bottom: -48px;
+  max-width: 640px;
 }
-.cta-banner {
-  background:
-    linear-gradient(90deg, rgba(11, 22, 40, 0.94), rgba(29, 58, 98, 0.88)),
-    url('images/bs_cohort2.jpg') center/cover no-repeat;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--r-card);
-  padding: 56px 32px;
-  text-align: center;
-  color: #FFFFFF;
-  box-shadow: var(--shadow-card);
-}
-.cta-banner h2 {
-  font-size: clamp(28px, 3.2vw, 40px);
-  line-height: 1.1;
+.cta-inner h2 {
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.05;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: #FFFFFF;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
-.cta-banner p {
-  font-size: 16px;
-  line-height: 24px;
+.cta-inner p {
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--on-dark-muted);
-  max-width: 560px;
-  margin: 0 auto 28px;
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-ghost-dark {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+}
+.btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ========================
@@ -897,7 +922,8 @@ button { font-family: inherit; cursor: pointer; }
 .site-footer {
   background: var(--night);
   color: #FFFFFF;
-  padding: 112px 0 32px;
+  border-top: 1px solid #1C2B44;
+  padding: 72px 0 32px;
 }
 .footer-grid {
   display: grid;
@@ -913,7 +939,7 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 16px;
 }
 .footer-brand img {
-  height: 54px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
@@ -1320,6 +1346,101 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ========================
+   BROOKSTONE FEE CARD ("One fee. Everything listed.")
+   ======================== */
+.fee-showcase {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+.fee-showcase-title {
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.fee-showcase-price {
+  font-size: clamp(40px, 4vw, 54px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.fee-inr-note {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.fee-sch-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  margin-bottom: 24px;
+}
+.fee-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  list-style: none;
+  margin-bottom: 20px;
+}
+.fee-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.fee-checklist li.full-span {
+  grid-column: 1 / -1;
+}
+.fee-check-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fee-check-icon svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.fee-footnote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.fee-details-drawer {
+  display: none;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.fee-details-drawer.open { display: block; }
+
+@media (max-width: 960px) {
+  .fee-showcase { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; }
+  .fee-checklist { grid-template-columns: 1fr; }
+}
+
+/* ========================
    ANIMATIONS & MOTION (Restrained Brookstone.ae Editorial Style)
    ======================== */
 .btn:active { transform: scale(0.97); }
@@ -1396,8 +1517,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 767px) {
-  .header-inner { min-height: 66px; }
-  .brand-logo { height: 40px; }
+  .header-inner { min-height: 64px; }
+  .brand-logo { height: 38px; }
   .hero { padding: 36px 0 64px; }
   .about-band, .section-surface, .section-white, .news-band { padding: 64px 0; }
   .hero-visual { padding-left: 0; }

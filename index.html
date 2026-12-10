@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261210d" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261210e" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
@@ -209,11 +209,11 @@
       </div>
     </section>
 
-    <!-- 5. CAMPUS & GLOBAL IMMERSION CARD -->
-    <section class="ceremony-section">
+    <!-- 5. CAMPUS & GLOBAL IMMERSION SHOWCASE -->
+    <section class="ceremony-section" id="campus" style="padding-bottom: 64px;">
       <div class="container">
         <div class="ceremony-wrap">
-          <img src="assets/images/bs_startup.jpg" alt="Startup venture pitch panel at the Brookstone Dubai campus" class="ceremony-img" />
+          <img src="assets/images/bs_hero.jpg" alt="Brookstone Institute of Global Studies cohort at the Dubai Production City campus" class="ceremony-img" style="height: 460px;" />
           <div class="ceremony-glass">
             <button class="play-circle" type="button" aria-label="View Campus Facilities &amp; Global Immersion" data-modal-title="25,000 Sq. Ft. Campus &amp; 7-Emirate Immersion" data-modal-body="Makateb 3 in Dubai Production City features Smart Classrooms, Seminar Hall, Executive Boardroom, Student Cafeteria, and Recreation Zone—paired with 7 industrial visits across Abu Dhabi, Dubai, Sharjah, RAK, Ajman, UAQ &amp; Fujairah, plus Baku and Georgia.">
               <i data-lucide="play"></i>
@@ -224,18 +224,6 @@
               <span><i data-lucide="map-pin"></i> Makateb 3, Dubai Production City • 7 Emirates + Baku &amp; Georgia</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. COHORT STRIP -->
-    <section id="campus" style="background: var(--wash); padding-bottom: 48px;">
-      <div class="container">
-        <div class="campus-strip-wrap">
-          <img src="assets/images/bs_hero.jpg" alt="Brookstone Institute of Global Studies cohort in Dubai Production City" class="campus-strip-img" />
-          <button class="play-circle campus-play-btn" type="button" aria-label="View Student Life in Dubai" data-modal-title="The Whole City Is Your Campus" data-modal-body="From grand Dubai induction, Dubai Run at Museum of the Future, Dubai Marina outings, Heritage Tours, and Desert Sundowners to Dubai AI Festival, Industry Panels, and Guest Lectures—you learn inside one of the world's fastest-growing cities.">
-            <i data-lucide="play"></i>
-          </button>
         </div>
       </div>
     </section>
@@ -362,87 +350,85 @@
       </div>
     </section>
 
-    <!-- 8. 11 CERTIFICATIONS, FEES & 4 STEPS TO BOARDING (NIGHT BAND) -->
-    <section class="news-band" id="curriculum">
+    <!-- 8. FEES, SCHOLARSHIP & 11 KHDA CERTIFICATIONS (Exact brookstone.ae Fee Card) -->
+    <section class="section-surface" id="curriculum">
       <div class="container">
-        <div class="news-head">
+        <div class="fee-showcase rv">
           <div>
-            <span class="tag tag-dark"><i data-lucide="circle-dot"></i> KHDA-Approved • Fees &amp; Curriculum</span>
-            <h2>11 Certifications &amp; Transparent 2027 Fare</h2>
+            <h2 class="fee-showcase-title">One fee.<br />Everything listed.</h2>
+            <div class="fee-showcase-price">AED 85,200</div>
+            <p class="fee-inr-note">About ₹22 Lakhs for the January 2027 intake</p>
+            <div class="fee-sch-badge">
+              <i data-lucide="badge-percent" style="width:16px;height:16px;"></i>
+              <span>AED 72,420 with a 15% scholarship*</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <a href="enquiry.html" class="btn btn-primary">Apply now <i data-lucide="arrow-right"></i></a>
+              <button type="button" id="toggleFeeDetails" class="btn btn-ghost" aria-expanded="false" aria-controls="feeDetailsDrawer">Full fee details</button>
+            </div>
           </div>
-          <a href="enquiry.html" class="btn btn-outline-light">Check Scholarship <i data-lucide="arrow-up-right"></i></a>
+
+          <div>
+            <ul class="fee-checklist">
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Flight to Dubai</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Visa, Emirates ID &amp; insurance</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>1-year accommodation</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Transport: daily commute</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Baku immersion &amp; Georgia workshop</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Industrial visits &amp; expos</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>11 certifications</span></li>
+              <li><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Foreign faculty &amp; corporate mentoring</span></li>
+              <li class="full-span"><span class="fee-check-icon"><i data-lucide="check"></i></span><span>Assured internship &amp; placement*</span></li>
+            </ul>
+            <p class="fee-footnote">
+              *Scholarships of up to 15% are based on your interview and Statement of Purpose. Internship and placement are subject to program terms.
+            </p>
+          </div>
         </div>
 
-        <div class="curriculum-split">
-          <div class="certs-grid">
-            <div class="cert-pill"><span>01</span>Advanced Excel Using Copilot</div>
-            <div class="cert-pill"><span>02</span>SQL for Business Intelligence</div>
-            <div class="cert-pill"><span>03</span>Power BI</div>
-            <div class="cert-pill"><span>04</span>Python for Exploratory Data Analysis</div>
-            <div class="cert-pill"><span>05</span>Digital Marketing Using AI Tools</div>
-            <div class="cert-pill"><span>06</span>Fintech &amp; Digital Banking — UAE</div>
-            <div class="cert-pill"><span>07</span>Business Opportunities in the UAE</div>
-            <div class="cert-pill"><span>08</span>Agentic AI — Finance, Marketing &amp; Supply Chain</div>
-            <div class="cert-pill"><span>09</span>Specialisation Certificate 01</div>
-            <div class="cert-pill"><span>10</span>Specialisation Certificate 02</div>
-            <div class="cert-pill"><span>11</span>Specialisation Certificate 03</div>
-            <div class="cert-pill"><span>PLUS</span>Global Analytics Program (ATHE, UK)</div>
-          </div>
-
-          <div class="fee-card-dark">
-            <div class="fee-headline">
-              <div>
-                <span>All-Inclusive Fare</span>
-                <strong>AED 85,200</strong>
+        <div class="fee-details-drawer" id="feeDetailsDrawer">
+          <div class="news-band" style="border-radius:20px; padding:40px 32px;">
+            <div class="curriculum-split">
+              <div class="certs-grid">
+                <div class="cert-pill"><span>01</span>Advanced Excel Using Copilot</div>
+                <div class="cert-pill"><span>02</span>SQL for Business Intelligence</div>
+                <div class="cert-pill"><span>03</span>Power BI</div>
+                <div class="cert-pill"><span>04</span>Python for Exploratory Data Analysis</div>
+                <div class="cert-pill"><span>05</span>Digital Marketing Using AI Tools</div>
+                <div class="cert-pill"><span>06</span>Fintech &amp; Digital Banking — UAE</div>
+                <div class="cert-pill"><span>07</span>Business Opportunities in the UAE</div>
+                <div class="cert-pill"><span>08</span>Agentic AI — Finance, Marketing &amp; Supply Chain</div>
+                <div class="cert-pill"><span>09</span>Specialisation Certificate 01</div>
+                <div class="cert-pill"><span>10</span>Specialisation Certificate 02</div>
+                <div class="cert-pill"><span>11</span>Specialisation Certificate 03</div>
+                <div class="cert-pill"><span>PLUS</span>Global Analytics Program (ATHE, UK)</div>
               </div>
-              <div>
-                <span class="fee-sch-pill">UP TO 15% SCHOLARSHIP</span>
-                <strong>AED 72,420</strong>
+
+              <div class="fee-card-dark">
+                <div class="fee-headline">
+                  <div>
+                    <span>All-Inclusive Fare</span>
+                    <strong>AED 85,200</strong>
+                  </div>
+                  <div>
+                    <span class="fee-sch-pill">UP TO 15% SCHOLARSHIP</span>
+                    <strong>AED 72,420</strong>
+                  </div>
+                </div>
+                <table class="fee-table" aria-label="2027 Instalment Schedule">
+                  <thead>
+                    <tr><th>Payment</th><th>Due</th><th>Standard</th><th>15% Off</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Registration</td><td>On admission</td><td>5,000</td><td>5,000</td></tr>
+                    <tr><td>2nd instalment</td><td>15 days after reg.</td><td>40,000</td><td>35,000</td></tr>
+                    <tr><td>3rd instalment</td><td>Before 15 Jan 2027</td><td>40,200</td><td>32,420</td></tr>
+                    <tr><td>Total (AED)</td><td>All-inclusive</td><td>85,200</td><td>72,420</td></tr>
+                  </tbody>
+                </table>
+                <p style="font-size:12.5px; color:var(--muted);">Extra 2% savings on full one-time payment for January 2027 intake.</p>
               </div>
             </div>
-            <table class="fee-table" aria-label="2027 Instalment Schedule">
-              <thead>
-                <tr>
-                  <th>Payment</th>
-                  <th>Due</th>
-                  <th>Standard</th>
-                  <th>15% Off</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Registration</td><td>On admission</td><td>5,000</td><td>5,000</td></tr>
-                <tr><td>2nd instalment</td><td>15 days after reg.</td><td>40,000</td><td>35,000</td></tr>
-                <tr><td>3rd instalment</td><td>Before 15 Jan 2027</td><td>40,200</td><td>32,420</td></tr>
-                <tr><td>Total (AED)</td><td>All-inclusive</td><td>85,200</td><td>72,420</td></tr>
-              </tbody>
-            </table>
-            <p style="font-size:12.5px; color:var(--muted); margin-bottom:16px;">
-              Up to 15% scholarship based on your interview &amp; Statement of Purpose. Extra 2% savings on full one-time payment.
-            </p>
-            <a href="enquiry.html" class="btn btn-primary" style="width:100%;">Apply for 2027 Intake <i data-lucide="arrow-up-right"></i></a>
-          </div>
-        </div>
-
-        <div class="boarding-steps">
-          <div class="boarding-step">
-            <span>STEP 01</span>
-            <h4>Apply</h4>
-            <p>Submit your 2027 application online for Jan, Apr, Jul, or Sep intake.</p>
-          </div>
-          <div class="boarding-step">
-            <span>STEP 02</span>
-            <h4>Share</h4>
-            <p>Share your Statement of Purpose with a bachelor's degree in any discipline.</p>
-          </div>
-          <div class="boarding-step">
-            <span>STEP 03</span>
-            <h4>Interview</h4>
-            <p>Complete a personal conversation to assess up to 15% scholarship (No IELTS).</p>
-          </div>
-          <div class="boarding-step">
-            <span>STEP 04</span>
-            <h4>Board</h4>
-            <p>Receive your offer, flight, UAE visa, Emirates ID &amp; 1-year accommodation.</p>
           </div>
         </div>
       </div>
@@ -514,15 +500,19 @@
       </div>
     </section>
 
-    <!-- 10. CTA BANNER -->
-    <section class="cta-section">
+    <!-- 10. FINAL DARK CTA BANNER (Exact brookstone.ae #apply) -->
+    <section class="cta-section" id="apply">
+      <img src="assets/images/bs_cohort2.jpg" alt="" class="cta-bg-img" aria-hidden="true" />
       <div class="container">
-        <div class="cta-banner">
-          <h2>Start Your Journey Toward a Brighter Future.</h2>
+        <div class="cta-inner rv">
+          <h2>The January 2027<br />cohort is forming now.</h2>
           <p>
-            Join a diverse, forward-thinking academic community in Dubai committed to excellence, innovation, and global career opportunity.
+            Intakes in January, April, July and September. Talk to admissions about eligibility, scholarships and your start date.
           </p>
-          <a href="enquiry.html" class="btn btn-accent">Start Your Application <i data-lucide="arrow-up-right"></i></a>
+          <div class="cta-actions">
+            <a href="enquiry.html" class="btn btn-accent">Book counselling <i data-lucide="arrow-right"></i></a>
+            <a href="https://wa.me/971524237143" target="_blank" rel="noopener" class="btn btn-ghost-dark"><i data-lucide="message-circle"></i> WhatsApp admissions</a>
+          </div>
         </div>
       </div>
     </section>
@@ -634,6 +624,17 @@
           }
         });
       });
+
+      // Fee details drawer toggle
+      const feeBtn = document.getElementById('toggleFeeDetails');
+      const feeDrawer = document.getElementById('feeDetailsDrawer');
+      if (feeBtn && feeDrawer) {
+        feeBtn.addEventListener('click', () => {
+          const open = feeDrawer.classList.toggle('open');
+          feeBtn.setAttribute('aria-expanded', String(open));
+          feeBtn.textContent = open ? 'Hide fee details' : 'Full fee details';
+        });
+      }
 
       // About progress bars + scroll reveal (.rv)
       document.querySelectorAll('.feature-card, .quote-card, .stop-card, .boarding-step').forEach(el => el.classList.add('rv'));
