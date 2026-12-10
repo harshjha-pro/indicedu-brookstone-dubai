@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261210" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261210c" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
@@ -162,26 +162,26 @@
         </div>
 
         <div class="gates-grid">
-          <div class="gate-card">
+          <a href="enquiry.html?gate=Marketing+Management" class="gate-card rv">
             <div class="gate-code">A</div>
             <h4>Marketing Management</h4>
             <p>GMP • 01 — AI-driven brand strategy, digital acquisition, and UAE market growth.</p>
-          </div>
-          <div class="gate-card">
+          </a>
+          <a href="enquiry.html?gate=Finance+Management" class="gate-card rv">
             <div class="gate-code">B</div>
             <h4>Finance Management</h4>
             <p>GMP • 02 — Corporate finance, UAE fintech &amp; digital banking, and capital strategy.</p>
-          </div>
-          <div class="gate-card">
+          </a>
+          <a href="enquiry.html?gate=International+Business+%26+Supply+Chain" class="gate-card rv">
             <div class="gate-code">C</div>
             <h4>International Business &amp; Supply Chain</h4>
             <p>GMP • 03 — Global trade corridors, logistics hubs, and cross-border operations.</p>
-          </div>
-          <div class="gate-card">
+          </a>
+          <a href="enquiry.html?gate=Business+Analytics" class="gate-card rv">
             <div class="gate-code">D</div>
             <h4>Business Analytics</h4>
             <p>GMP • 04 — SQL, Power BI, Python EDA, Copilot Excel, and Agentic AI workflows.</p>
-          </div>
+          </a>
         </div>
 
         <div class="itinerary-grid">
@@ -635,10 +635,22 @@
         });
       });
 
-      // About progress bars animation
+      // About progress bars + scroll reveal (.rv)
+      document.querySelectorAll('.feature-card, .quote-card, .stop-card, .boarding-step').forEach(el => el.classList.add('rv'));
+      const rvEls = document.querySelectorAll('.rv');
       const bars = document.querySelectorAll('.progress-fill');
       const animateBars = () => bars.forEach(b => { b.style.width = b.dataset.width; });
       if ('IntersectionObserver' in window) {
+        const rvIo = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              rvIo.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        rvEls.forEach(el => rvIo.observe(el));
+
         const io = new IntersectionObserver(entries => {
           if (entries.some(e => e.isIntersecting)) {
             animateBars();
@@ -648,6 +660,7 @@
         const about = document.getElementById('about');
         if (about) io.observe(about);
       } else {
+        rvEls.forEach(el => el.classList.add('in'));
         animateBars();
       }
 

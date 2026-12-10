@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261210" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261210c" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body class="enquiry-body">
@@ -127,6 +127,12 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      const gateParam = new URLSearchParams(location.search).get('gate');
+      const specSelect = document.getElementById('specialisation');
+      if (gateParam && specSelect) {
+        const match = Array.from(specSelect.options).find(o => o.value.toLowerCase() === gateParam.toLowerCase());
+        if (match) specSelect.value = match.value;
+      }
     });
     const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
 

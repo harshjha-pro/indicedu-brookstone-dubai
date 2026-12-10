@@ -1315,8 +1315,39 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ========================
-   ANIMATIONS & MOTION
+   ANIMATIONS & MOTION (Restrained Brookstone.ae Editorial Style)
    ======================== */
+.btn:active { transform: scale(0.97); }
+.gate-card, .stop-card, .cert-pill, .boarding-step {
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+.gate-card:hover, .stop-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--navy);
+}
+.cert-pill:hover, .boarding-step:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.ceremony-img, .campus-strip-img {
+  transition: transform 0.8s var(--ease);
+}
+.ceremony-wrap:hover .ceremony-img, .campus-strip-wrap:hover .campus-strip-img {
+  transform: scale(1.03);
+}
+.faq-item.open .faq-a {
+  animation: faqin 0.28s var(--ease);
+}
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1325,12 +1356,17 @@ button { font-family: inherit; cursor: pointer; }
   from { opacity: 0; transform: translateX(-16px); }
   to { opacity: 1; transform: translateX(0); }
 }
+@keyframes faqin {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .rv { opacity: 1; transform: none; }
 }
 
 /* ========================
