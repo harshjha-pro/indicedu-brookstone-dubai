@@ -87,7 +87,7 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  min-height: 84px;
+  min-height: 76px;
 }
 .brand-link {
   display: flex;
@@ -98,7 +98,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-shrink: 0;
 }
 .brand-logo {
-  height: 62px;
+  height: 52px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -331,7 +331,12 @@ button { font-family: inherit; cursor: pointer; }
   gap: 48px;
   align-items: center;
 }
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: fadeUp 0.65s var(--ease) both;
+}
 .hero-copy .tag { margin-bottom: 18px; }
 .display {
   font-size: clamp(36px, 4vw, 56px);
@@ -908,7 +913,7 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 16px;
 }
 .footer-brand img {
-  height: 68px;
+  height: 54px;
   width: auto;
   object-fit: contain;
 }
@@ -1340,12 +1345,14 @@ button { font-family: inherit; cursor: pointer; }
 }
 .rv {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
 }
 .rv.in {
   opacity: 1;
   transform: none;
+  filter: blur(0);
 }
 
 @keyframes fadeUp {
@@ -1366,7 +1373,7 @@ button { font-family: inherit; cursor: pointer; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .rv { opacity: 1; transform: none; }
+  .rv { opacity: 1; transform: none; filter: none; }
 }
 
 /* ========================
@@ -1389,8 +1396,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 767px) {
-  .header-inner { min-height: 70px; }
-  .brand-logo { height: 46px; }
+  .header-inner { min-height: 66px; }
+  .brand-logo { height: 40px; }
   .hero { padding: 36px 0 64px; }
   .about-band, .section-surface, .section-white, .news-band { padding: 64px 0; }
   .hero-visual { padding-left: 0; }
