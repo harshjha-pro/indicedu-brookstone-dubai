@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261210e" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261230a" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <!-- Meta Pixel Code -->
   <script>
@@ -72,29 +72,29 @@
     </div>
 
     <div class="form-card">
-      <h2 style="font-size:26px; font-weight:800; color:var(--ink); margin-bottom:6px;">Admissions Enquiry Form</h2>
-      <p style="font-size:14px; color:var(--muted); margin-bottom:22px;">Share your details and preferred 2027 intake to receive personalised counselling and scholarship guidance.</p>
+      <h2 style="font-size:24px; font-weight:800; color:var(--ink); margin-bottom:4px;">Admissions Enquiry Form</h2>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:18px;">Share your details and preferred 2027 intake to receive personalised counselling.</p>
 
       <form id="enquiryForm">
         <div class="form-grid">
           <div class="field">
-            <label for="full_name">Full Name *</label>
-            <input id="full_name" name="full_name" required placeholder="e.g. Rohan Verma" />
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" placeholder="e.g. Rohan Verma" />
           </div>
           <div class="field">
-            <label for="email">Email Address *</label>
-            <input id="email" name="email" type="email" required placeholder="rohan@example.com" />
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="rohan@example.com" />
           </div>
         </div>
 
         <div class="form-grid">
           <div class="field">
-            <label for="phone">Phone / WhatsApp *</label>
-            <input id="phone" name="phone" required placeholder="+91 98XXXXXXXX" />
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" placeholder="+91 98XXXXXXXX" />
           </div>
           <div class="field">
-            <label for="city">City / Country *</label>
-            <input id="city" name="city" required placeholder="e.g. Jaipur, India" />
+            <label for="city">City / Country</label>
+            <input id="city" name="city" placeholder="e.g. Jaipur, India" />
           </div>
         </div>
 
@@ -109,7 +109,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="specialisation">Preferred Specialisation Gate</label>
+            <label for="specialisation">Specialisation Gate</label>
             <select id="specialisation" name="specialisation">
               <option value="Marketing Management">Gate A — Marketing Management</option>
               <option value="Finance Management">Gate B — Finance Management</option>
@@ -120,22 +120,13 @@
           </div>
         </div>
 
-        <div class="field">
-          <label for="priority">Application Readiness</label>
-          <select id="priority" name="priority">
-            <option value="High">Ready for Jan / Apr 2027 Intake</option>
-            <option value="Medium" selected>Exploring Scholarships &amp; Details</option>
-            <option value="Low">Planning for Jul / Sep 2027</option>
-          </select>
-        </div>
-
-        <div class="field">
+        <div class="field" style="margin-bottom: 16px;">
           <label for="notes">Questions / Background Notes</label>
-          <textarea id="notes" name="notes" rows="4" placeholder="Tell us your degree background, scholarship questions, or preferred callback time..."></textarea>
+          <textarea id="notes" name="notes" rows="3" placeholder="Tell us your degree background, scholarship questions, or preferred callback time..."></textarea>
         </div>
 
         <input type="hidden" name="source" value="Enquiry Page" />
-        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:14px;">Submit Enquiry →</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:13px;">Submit Enquiry →</button>
         <div id="formStatus"></div>
       </form>
     </div>
@@ -178,9 +169,7 @@
         }
         box.innerHTML = `
           <div class="alert-ok">
-            <strong>Enquiry Submitted!</strong><br />
-            Reference ID: <code>${j.enquiry_id}</code><br />
-            <span style="display:inline-block; margin-top:6px;">Our Dubai admissions team will contact you within 24 hours, or call +91 89557-33333 / +91 8233012346.</span>
+            <strong>Thank you!</strong> Your enquiry has been received. Our admissions team will reach out to you shortly.
           </div>`;
         e.target.reset();
       } catch (err) {

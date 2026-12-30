@@ -98,22 +98,22 @@ if (!is_array($payload)) {
 $fullName = trim((string)($payload['full_name'] ?? ''));
 $email    = trim((string)($payload['email'] ?? ''));
 $phoneRaw = trim((string)($payload['phone'] ?? ''));
+$city     = trim((string)($payload['city'] ?? ''));
+$notes    = trim((string)($payload['notes'] ?? ''));
 
-if ($fullName === '' || $email === '' || $phoneRaw === '') {
+if ($fullName === '' && $email === '' && $phoneRaw === '' && $city === '' && $notes === '') {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'Missing required fields: full_name, email, phone']);
+    echo json_encode(['ok' => false, 'error' => 'Please share at least one contact detail or note before submitting.']);
     exit;
 }
 
 $dt = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
 $timestamp = $dt->format('Y-m-d H:i:s');
 $enqId = 'BIGS-' . strtoupper(bin2hex(random_bytes(3)));
-$city = trim((string)($payload['city'] ?? ''));
 $intake = trim((string)($payload['intake'] ?? 'Jan 2027')) ?: 'Jan 2027';
 $specialisation = trim((string)($payload['specialisation'] ?? ''));
 $priority = trim((string)($payload['priority'] ?? 'Medium')) ?: 'Medium';
 $source = trim((string)($payload['source'] ?? 'Enquiry Page')) ?: 'Enquiry Page';
-$notes = trim((string)($payload['notes'] ?? ''));
 $ipAddress = (string)($_SERVER['REMOTE_ADDR'] ?? '');
 
 $dbSaved = false;
