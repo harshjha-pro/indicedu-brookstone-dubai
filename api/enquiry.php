@@ -3,10 +3,75 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
+$DB_CONFIG_FILE = __DIR__ . '/db-config.php';
+$SQLITE_FILE    = __DIR__ . '/enquiries.db';
+
+function getDatabaseConnection(string $configFile, string $sqliteFile): array {
+    if (is_file($configFile)) {
+        $cfg = require $configFile;
+        if (is_array($cfg) && !empty($cfg['dbname']) && !empty($cfg['username'])) {
+            $host = $cfg['host'] ?? 'localhost';
+            $port = $cfg['port'] ?? '3306';
+            $charset = $cfg['charset'] ?? 'utf8mb4';
+            $dsn = "mysql:host={$host};port={$port};dbname={$cfg['dbname']};charset={$charset}";
+            $pdo = new PDO($dsn, (string)$cfg['username'], (string)($cfg['password'] ?? ''), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]);
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS enquiries (
+                    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    enquiry_id VARCHAR(24) NOT NULL UNIQUE,
+                    submitted_at DATETIME NOT NULL,
+                    full_name VARCHAR(160) NOT NULL,
+                    email VARCHAR(190) NOT NULL,
+                    phone VARCHAR(40) NOT NULL,
+                    city VARCHAR(120) NOT NULL DEFAULT '',
+                    intake VARCHAR(40) NOT NULL DEFAULT 'Jan 2027',
+                    specialisation VARCHAR(160) NOT NULL DEFAULT '',
+                    status VARCHAR(40) NOT NULL DEFAULT 'New',
+                    priority VARCHAR(40) NOT NULL DEFAULT 'Medium',
+                    source VARCHAR(120) NOT NULL DEFAULT 'Enquiry Page',
+                    notes TEXT NOT NULL,
+                    ip_address VARCHAR(64) NOT NULL DEFAULT ''
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            return ['pdo' => $pdo, 'driver' => 'mysql'];
+        }
+    }
+
+    $pdo = new PDO('sqlite:' . $sqliteFile, null, null, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS enquiries (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            enquiry_id TEXT NOT NULL UNIQUE,
+            submitted_at TEXT NOT NULL,
+            full_name TEXT NOT NULL,
+            email TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            city TEXT NOT NULL DEFAULT '',
+            intake TEXT NOT NULL DEFAULT 'Jan 2027',
+            specialisation TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'New',
+            priority TEXT NOT NULL DEFAULT 'Medium',
+            source TEXT NOT NULL DEFAULT 'Enquiry Page',
+            notes TEXT NOT NULL DEFAULT '',
+            ip_address TEXT NOT NULL DEFAULT ''
+        )
+    ");
+    return ['pdo' => $pdo, 'driver' => 'sqlite'];
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $dbDriver = is_file($DB_CONFIG_FILE) ? 'mysql' : 'sqlite';
     echo json_encode([
         'ok' => true,
         'backend' => 'php',
+        'db_driver' => $dbDriver,
+        'pdo_available' => class_exists('PDO'),
         'has_service_account' => is_file(__DIR__ . '/service-account.json'),
     ]);
     exit;
@@ -43,24 +108,69 @@ if ($fullName === '' || $email === '' || $phoneRaw === '') {
 $dt = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
 $timestamp = $dt->format('Y-m-d H:i:s');
 $enqId = 'BIGS-' . strtoupper(bin2hex(random_bytes(3)));
-$phoneSafe = preg_match('/^[+=@-]/', $phoneRaw) ? ("'" . $phoneRaw) : $phoneRaw;
+$city = trim((string)($payload['city'] ?? ''));
+$intake = trim((string)($payload['intake'] ?? 'Jan 2027')) ?: 'Jan 2027';
+$specialisation = trim((string)($payload['specialisation'] ?? ''));
+$priority = trim((string)($payload['priority'] ?? 'Medium')) ?: 'Medium';
+$source = trim((string)($payload['source'] ?? 'Enquiry Page')) ?: 'Enquiry Page';
+$notes = trim((string)($payload['notes'] ?? ''));
+$ipAddress = (string)($_SERVER['REMOTE_ADDR'] ?? '');
 
+$dbSaved = false;
+$dbDriver = 'none';
+$dbError = null;
+
+try {
+    $conn = getDatabaseConnection($DB_CONFIG_FILE, $SQLITE_FILE);
+    /** @var PDO $pdo */
+    $pdo = $conn['pdo'];
+    $dbDriver = $conn['driver'];
+    $stmt = $pdo->prepare("
+        INSERT INTO enquiries (
+            enquiry_id, submitted_at, full_name, email, phone, city,
+            intake, specialisation, status, priority, source, notes, ip_address
+        ) VALUES (
+            :enquiry_id, :submitted_at, :full_name, :email, :phone, :city,
+            :intake, :specialisation, :status, :priority, :source, :notes, :ip_address
+        )
+    ");
+    $stmt->execute([
+        ':enquiry_id'     => $enqId,
+        ':submitted_at'   => $timestamp,
+        ':full_name'      => $fullName,
+        ':email'          => $email,
+        ':phone'          => $phoneRaw,
+        ':city'           => $city,
+        ':intake'         => $intake,
+        ':specialisation' => $specialisation,
+        ':status'         => 'New',
+        ':priority'       => $priority,
+        ':source'         => $source,
+        ':notes'          => $notes,
+        ':ip_address'     => $ipAddress,
+    ]);
+    $dbSaved = true;
+} catch (Throwable $e) {
+    $dbError = $e->getMessage();
+}
+
+$phoneSafe = preg_match('/^[+=@-]/', $phoneRaw) ? ("'" . $phoneRaw) : $phoneRaw;
 $row = [
     $timestamp,
     $enqId,
     $fullName,
     $email,
     $phoneSafe,
-    trim((string)($payload['city'] ?? '')),
-    trim((string)($payload['intake'] ?? 'Jan 2027')) ?: 'Jan 2027',
-    trim((string)($payload['specialisation'] ?? '')),
+    $city,
+    $intake,
+    $specialisation,
     'New',
-    trim((string)($payload['priority'] ?? 'Medium')) ?: 'Medium',
-    trim((string)($payload['source'] ?? 'Enquiry Page')) ?: 'Enquiry Page',
-    trim((string)($payload['notes'] ?? '')),
+    $priority,
+    $source,
+    $notes,
 ];
 
-// Always write local backup CSV on Hostinger
+// Write local backup CSV on Hostinger
 $csvFile = __DIR__ . '/enquiries.csv';
 if (($fp = fopen($csvFile, 'ab')) !== false) {
     if (flock($fp, LOCK_EX)) {
@@ -153,28 +263,39 @@ function appendViaAppsScript(string $url, array $payload): array {
     return ['ok' => false, 'error' => "Apps Script HTTP {$code}"];
 }
 
+// Optional non-blocking Google Sheet sync (database is primary)
+$sheetSynced = false;
 if (is_file($SA_FILE)) {
     $sync = appendViaServiceAccount($SA_FILE, $SPREADSHEET_ID, $row);
-    if ($sync['ok']) {
-        echo json_encode(['ok' => true, 'enquiry_id' => $enqId]);
-        exit;
-    }
-    http_response_code(502);
-    echo json_encode(['ok' => false, 'error' => $sync['error'], 'backup_id' => $enqId]);
+    $sheetSynced = !empty($sync['ok']);
+} elseif ($APPS_SCRIPT_URL !== '') {
+    $sync = appendViaAppsScript($APPS_SCRIPT_URL, $payload);
+    $sheetSynced = !empty($sync['ok']);
+}
+
+if ($dbSaved) {
+    echo json_encode([
+        'ok'           => true,
+        'enquiry_id'   => $enqId,
+        'stored_in'    => $dbDriver,
+        'sheet_synced' => $sheetSynced,
+    ]);
     exit;
 }
 
-if ($APPS_SCRIPT_URL !== '') {
-    $sync = appendViaAppsScript($APPS_SCRIPT_URL, $payload);
-    if ($sync['ok']) {
-        echo json_encode(['ok' => true, 'enquiry_id' => $sync['enquiry_id'] ?: $enqId]);
-        exit;
-    }
+if ($sheetSynced) {
+    echo json_encode([
+        'ok'           => true,
+        'enquiry_id'   => $enqId,
+        'stored_in'    => 'google_sheets',
+        'sheet_synced' => true,
+    ]);
+    exit;
 }
 
-http_response_code(503);
+http_response_code(500);
 echo json_encode([
-    'ok' => false,
-    'error' => 'Saved backup locally (' . $enqId . '), waiting for api/service-account.json or active Apps Script deployment to sync to Google Sheets.',
+    'ok'        => false,
+    'error'     => 'Database insert failed (' . ($dbError ?? 'unknown') . '). Saved CSV backup: ' . $enqId,
     'backup_id' => $enqId,
 ]);
