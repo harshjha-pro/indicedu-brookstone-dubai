@@ -1041,6 +1041,15 @@ button { font-family: inherit; cursor: pointer; }
    ENQUIRY PAGE STYLES
    ======================== */
 .enquiry-body { background-color: var(--wash); }
+.enquiry-inline-band {
+  background: var(--wash);
+  padding: 72px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.enquiry-inline-band .enquiry-layout {
+  padding: 0;
+}
 .enquiry-layout {
   display: grid;
   grid-template-columns: 0.92fr 1.18fr;
