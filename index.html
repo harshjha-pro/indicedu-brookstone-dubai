@@ -741,6 +741,9 @@
           const open = feeDrawer.classList.toggle('open');
           feeBtn.setAttribute('aria-expanded', String(open));
           feeBtn.textContent = open ? 'Hide fee details' : 'Full fee details';
+          if (open && typeof fbq === 'function') {
+            fbq('track', 'ViewContent', { content_name: 'GMP 2027 Full Fee Details', currency: 'AED', value: 85200 });
+          }
         });
       }
 
@@ -787,6 +790,42 @@
       document.getElementById('closeVideoModal').addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
+      // Meta Pixel helpers (Advanced Matching + Standard Events)
+      function trackMetaLead(data) {
+        if (typeof fbq !== 'function') return;
+        const adv = {};
+        if (data.email && data.email.trim()) adv.em = data.email.trim().toLowerCase();
+        if (data.phone && data.phone.trim()) {
+          const digits = data.phone.replace(/\D/g, '');
+          if (digits) adv.ph = digits;
+        }
+        if (data.full_name && data.full_name.trim()) {
+          const parts = data.full_name.trim().toLowerCase().split(/\s+/);
+          if (parts[0]) adv.fn = parts[0];
+          if (parts.length > 1) adv.ln = parts[parts.length - 1];
+        }
+        if (data.city && data.city.trim()) {
+          const ct = data.city.trim().toLowerCase().replace(/[^a-z]/g, '');
+          if (ct) adv.ct = ct;
+        }
+        if (Object.keys(adv).length) fbq('init', '1914042916254803', adv);
+        fbq('track', 'Lead', {
+          content_name: data.specialisation || 'GMP 2027 Enquiry',
+          content_category: data.intake || '2027 Intake',
+          currency: 'AED',
+          value: 85200
+        });
+      }
+
+      document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
+        link.addEventListener('click', () => {
+          if (typeof fbq === 'function') {
+            const isWa = link.getAttribute('href').includes('wa.me');
+            fbq('track', 'Contact', { content_name: isWa ? 'WhatsApp Admissions' : 'Phone Call' });
+          }
+        });
+      });
+
       // Inline Admissions Enquiry Form
       const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
       const enquiryForm = document.getElementById('enquiryForm');
@@ -810,9 +849,7 @@
             let j;
             try { j = JSON.parse(raw); } catch { throw new Error('Unable to reach admissions service. Please try again.'); }
             if (!res.ok || !j.ok) throw new Error(j.error || 'Failed to submit enquiry. Please try again.');
-            if (typeof fbq === 'function') {
-              fbq('track', 'Lead', { content_name: data.specialisation || 'GMP Enquiry' });
-            }
+            trackMetaLead(data);
             box.innerHTML = `
               <div class="alert-ok">
                 <strong>Thank you!</strong> Your enquiry has been received. Our admissions team will reach out to you shortly.
@@ -836,22 +873,24 @@
         nlMsg.textContent = 'Submitting...';
         try {
           const endpoint = isLocalHost ? '/api/enquiry' : '/api/enquiry.php';
+          const payload = {
+            full_name: 'Brochure Request',
+            email,
+            phone: 'Not Provided',
+            intake: 'Jan 2027',
+            specialisation: 'GMP 2027 Brochure',
+            source: 'Footer Newsletter'
+          };
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              full_name: 'Brochure Request',
-              email,
-              phone: 'Not Provided',
-              intake: 'Jan 2027',
-              specialisation: 'GMP 2027 Brochure',
-              source: 'Footer Newsletter'
-            })
+            body: JSON.stringify(payload)
           });
           const raw = await res.text();
           let j;
           try { j = JSON.parse(raw); } catch { throw new Error('Unable to reach submissions service. Please try again.'); }
           if (!res.ok || !j.ok) throw new Error(j.error || 'Could not subscribe');
+          trackMetaLead(payload);
           nlMsg.textContent = `Confirmed (${j.enquiry_id}). We will email your 2027 intake brochure shortly.`;
           nlForm.reset();
         } catch (err) {
