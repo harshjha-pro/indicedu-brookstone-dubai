@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261230b" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <!-- Meta Pixel Code -->
   <script>
@@ -60,14 +60,29 @@
         Submit your details below and our Brookstone Dubai admissions counsellors will review your profile, scholarship eligibility (up to 15%), and preferred 2027 intake within 24 hours.
       </p>
 
-      <img src="assets/images/bs_classroom.jpg" alt="Brookstone Institute of Global Studies Classroom in Dubai Production City" style="width:100%; height:240px; object-fit:cover; border-radius:20px; border:1px solid var(--line); margin-bottom:20px;" />
+      <img src="assets/images/bs_classroom.jpg" alt="Brookstone Institute of Global Studies Classroom in Dubai Production City" style="width:100%; height:210px; object-fit:cover; border-radius:20px; border:1px solid var(--line); margin-bottom:16px;" />
 
-      <div class="feature-card" style="text-align:left; align-items:flex-start;">
-        <h3>4 Steps to Boarding</h3>
-        <p style="margin-bottom:10px;"><strong>1. Enquire &amp; Apply</strong> — Submit this form for Jan, Apr, Jul, or Sep 2027 intake.</p>
-        <p style="margin-bottom:10px;"><strong>2. Statement of Purpose</strong> — Share your academic goals (No IELTS required).</p>
-        <p style="margin-bottom:10px;"><strong>3. Personal Interview</strong> — Assess up to 15% merit scholarship (AED 72,420).</p>
-        <p><strong>4. Board for Dubai</strong> — Flight, Visa, Emirates ID &amp; 1-year stay handled.</p>
+      <div class="enquiry-highlights">
+        <div class="enquiry-hl-item">
+          <span class="enquiry-hl-label">Accreditation</span>
+          <strong>KHDA-Approved</strong>
+          <span>Dubai Production City</span>
+        </div>
+        <div class="enquiry-hl-item">
+          <span class="enquiry-hl-label">Scholarship</span>
+          <strong>Up to 15% Off</strong>
+          <span>AED 72,420 net fee</span>
+        </div>
+        <div class="enquiry-hl-item">
+          <span class="enquiry-hl-label">Eligibility</span>
+          <strong>No IELTS Needed</strong>
+          <span>SOP &amp; Interview</span>
+        </div>
+        <div class="enquiry-hl-item">
+          <span class="enquiry-hl-label">Admissions Desk</span>
+          <strong>Direct Support</strong>
+          <span>+91 89557-33333</span>
+        </div>
       </div>
     </div>
 
@@ -100,8 +115,9 @@
 
         <div class="form-grid">
           <div class="field">
-            <label for="intake">Preferred Intake</label>
+            <label for="intake">Preferred Intake <span class="opt-tag">(Optional)</span></label>
             <select id="intake" name="intake">
+              <option value="">Select intake (optional)</option>
               <option value="Jan 2027">Jan 2027</option>
               <option value="Apr 2027">Apr 2027</option>
               <option value="Jul 2027">Jul 2027</option>
@@ -109,8 +125,9 @@
             </select>
           </div>
           <div class="field">
-            <label for="specialisation">Specialisation Gate</label>
+            <label for="specialisation">Specialisation Gate <span class="opt-tag">(Optional)</span></label>
             <select id="specialisation" name="specialisation">
+              <option value="">Select specialisation (optional)</option>
               <option value="Marketing Management">Gate A — Marketing Management</option>
               <option value="Finance Management">Gate B — Finance Management</option>
               <option value="International Business & Supply Chain">Gate C — International Business &amp; Supply Chain</option>
@@ -121,7 +138,7 @@
         </div>
 
         <div class="field" style="margin-bottom: 16px;">
-          <label for="notes">Questions / Background Notes</label>
+          <label for="notes">Questions / Background Notes <span class="opt-tag">(Optional)</span></label>
           <textarea id="notes" name="notes" rows="3" placeholder="Tell us your degree background, scholarship questions, or preferred callback time..."></textarea>
         </div>
 
